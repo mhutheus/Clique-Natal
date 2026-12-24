@@ -1,0 +1,661 @@
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff0f4;
+    font-family: Georgia, serif;
+    color: #613d4b;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 40px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #987482;
+    margin-bottom: 25px;
+}
+
+
+
+/* =================================
+   FOTOGRAFIA COM ZOOM
+================================= */
+
+.foto-viewport {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+    border-radius: 15px;
+
+    /* Permite rolar a página normalmente antes do zoom */
+    touch-action: pan-y;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* IMAGEM E PONTOS */
+
+.area-foto {
+    position: relative;
+
+    width: 100%;
+    margin: 0;
+
+    transform: translate3d(0, 0, 0) scale(1);
+    transform-origin: center center;
+
+    will-change: transform;
+}
+
+.area-foto img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+
+/* =================================
+   CONTROLES DE ZOOM
+================================= */
+
+/* Escondidos em computadores */
+
+.controles-zoom {
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    margin: 12px auto;
+}
+
+.controles-zoom button {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #e8a0b5;
+    color: white;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.controles-zoom button:active {
+    transform: scale(0.92);
+}
+
+
+/* =================================
+   ADAPTAÇÃO PARA TELAS TOUCH
+================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .controles-zoom {
+        display: flex;
+    }
+
+    .ponto {
+        position: absolute;
+
+        transform: translate(-50%, -50%);
+
+        border: 2px solid transparent;
+        background: transparent;
+
+        border-radius: 50%;
+        clip-path: circle(50%);
+
+        cursor: pointer;
+        padding: 0;
+
+        transition: 0.2s;
+    }
+}
+
+
+
+/* =================================
+   PONTOS CLICÁVEIS
+================================= */
+
+.ponto {
+    position: absolute;
+
+    /* Coordenadas relativas à fotografia */
+    transform: translate(-50%, -50%);
+
+    border: 2px solid transparent;
+    background: transparent;
+
+    border-radius: 50%;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* Efeito ao passar o mouse */
+
+.ponto:hover {
+    background: #ff8fab55;
+    border-color: white;
+
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+/* =================================
+   POSIÇÕES DOS PONTOS NA FOTOGRAFIA
+================================= */
+
+/* OLHO ESQUERDO */
+
+.ponto-olho-esquerdo {
+    top: 40%;
+    left: 38%;
+
+    width: 6%;
+    aspect-ratio: 1;
+}
+
+/* OLHO DIREITO */
+
+.ponto-olho-direito {
+    top: 41%;
+    left: 49%;
+
+    width: 6%;
+    aspect-ratio: 1;
+}
+
+/* NARIZ */
+
+.ponto-nariz {
+    top: 44.5%;
+    left: 42%;
+
+    width: 7%;
+    aspect-ratio: 1;
+}
+
+/* BOCA */
+
+.ponto-boca {
+    top: 49%;
+    left: 42%;
+
+    width: 10%;
+    aspect-ratio: 2 / 1;
+
+    border-radius: 50%;
+    clip-path: ellipse(50% 50%);
+}
+
+/* CABELO */
+
+.ponto-cabelo {
+    top: 34%;
+    left: 56%;
+
+    width: 15%;
+    aspect-ratio: 1;
+}
+
+/* PERSONALIDADE */
+
+.ponto-personalidade {
+    top: 34%;
+    left: 43%;
+
+    width: 9%;
+    aspect-ratio: 1;
+}
+
+/* CORAÇÃO */
+
+.ponto-coração {
+    top: 75%;
+    left: 35%;
+
+    width: 15%;
+    aspect-ratio: 1;
+}
+
+/* FORÇA */
+
+.ponto-força {
+    top: 88%;
+    left: 62%;
+
+    width: 15%;
+    aspect-ratio: 1;
+}
+
+/* BOCHECHA DIREITA */
+
+.ponto-bochecha-direita {
+    top: 47.5%;
+    left: 51%;
+
+    width: 7%;
+    aspect-ratio: 7 / 10;
+
+    border-radius: 50%;
+}
+
+/* BOCHECHA ESQUERDA */
+
+.ponto-bochecha-esquerda {
+    top: 46%;
+    left: 35%;
+
+    width: 4.5%;
+    aspect-ratio: 1 / 2;
+
+    border-radius: 50%;
+    clip-path: ellipse(50% 50%);
+}
+
+
+/* =================================
+   MODO DE AJUSTE DOS PONTOS
+================================= */
+
+body.modo-ajuste .ponto {
+    background: #ff709688;
+    border: 2px dashed white;
+}
+
+
+/* =================================
+   BOTÃO DE AJUSTE
+================================= */
+
+.botao-ajuste {
+    margin-top: 15px;
+    padding: 9px 15px;
+
+    background: #e8a0b5;
+    color: white;
+
+    border: none;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+
+/* =================================
+   CAIXA DE MENSAGEM FLUTUANTE
+================================= */
+
+.caixa-mensagem {
+    display: none;
+
+    position: fixed;
+    z-index: 1000;
+
+    width: min(90vw, 430px);
+    margin: 0;
+    padding: 22px;
+
+    background: white;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 25px #00000025;
+
+    /* Posição controlada pelo JavaScript */
+    left: 0;
+    top: 0;
+
+    transform: translate(-50%, -100%);
+
+    animation: aparecer 0.25s ease;
+}
+
+/* Exibir mensagem */
+
+.caixa-mensagem.visivel {
+    display: block;
+}
+
+.caixa-mensagem h2 {
+    color: #d16c8d;
+    margin-bottom: 12px;
+}
+
+.caixa-mensagem p {
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+
+/* =================================
+   ANIMAÇÃO DAS MENSAGENS
+================================= */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =================================
+   ACESSIBILIDADE
+================================= */
+
+.ponto:focus-visible {
+    outline: 3px solid #a33d65;
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   VERSÃO PARA CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 12px 35px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Título */
+
+    h1 {
+        font-size: clamp(23px, 7vw, 30px);
+        line-height: 1.3;
+    }
+
+    .subtitulo {
+        font-size: 14px;
+        line-height: 1.5;
+
+        margin-bottom: 20px;
+        padding: 0 5px;
+    }
+
+    /* Fotografia */
+
+    .area-foto {
+        width: 100%;
+        max-width: 430px;
+        margin: auto;
+    }
+
+    .area-foto img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Mensagens */
+
+    .caixa-mensagem {
+        width: calc(100vw - 24px);
+        max-width: 360px;
+
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .caixa-mensagem h2 {
+        font-size: 20px;
+    }
+
+    .caixa-mensagem p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* Botão de ajuste */
+
+    .botao-ajuste {
+        padding: 11px 17px;
+        font-size: 14px;
+    }
+
+}
+
+
+/* =================================
+   MELHORAR ÁREAS DE TOQUE
+   SEM ALTERAR AS COORDENADAS
+================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .ponto {
+        min-width: 0;
+        min-height: 0;
+
+        padding: 0;
+
+        touch-action: manipulation;
+
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .ponto:hover {
+        background: transparent;
+        border-color: transparent;
+    }
+
+    .ponto:active {
+        background: #ff8fab55;
+        border-color: white;
+    }
+
+}
+
+/* =================================
+   CONTADOR DE NAMORO
+================================= */
+
+.contador-amor {
+    width: 100%;
+
+    margin: 0 auto 30px;
+    padding: 22px 15px;
+
+    background: #ffffff;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px #0000000d;
+
+    border: 1px solid #f5dce5;
+
+    overflow: hidden;
+}
+
+
+/* FRASE SUPERIOR */
+
+.frase-contador {
+    color: #c47791;
+
+    font-size: 14px;
+    font-style: italic;
+
+    margin-bottom: 8px;
+}
+
+
+/* TÍTULO */
+
+.contador-amor h2 {
+    color: #613d4b;
+
+    font-size: 22px;
+
+    margin-bottom: 20px;
+}
+
+
+/* ORGANIZAÇÃO DOS TEMPOS */
+
+.tempo-grade {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+}
+
+
+/* CADA UNIDADE DE TEMPO */
+
+.tempo-item {
+    background: #fff0f4;
+
+    padding: 12px 4px;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+}
+
+
+/* NÚMEROS */
+
+.tempo-numero {
+    display: block;
+
+    color: #c76b8d;
+
+    font-size: clamp(19px, 4.5vw, 27px);
+    font-weight: bold;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ANIMAÇÃO DOS NÚMEROS */
+
+.tempo-numero.mover {
+    animation: moverNumero 0.45s ease;
+}
+
+@keyframes moverNumero {
+
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* NOME DAS UNIDADES */
+
+.tempo-label {
+    font-size: 12px;
+
+    color: #987482;
+
+    margin-top: 5px;
+}
+
+
+/* DATA DE INÍCIO */
+
+.data-inicio {
+    color: #987482;
+
+    font-size: 12px;
+
+    margin-top: 17px;
+}
+
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .contador-amor {
+        padding: 19px 10px;
+        margin-bottom: 25px;
+    }
+
+    .contador-amor h2 {
+        font-size: 19px;
+    }
+
+    .tempo-grade {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .tempo-item {
+        padding: 10px 2px;
+    }
+
+    .tempo-numero {
+        font-size: clamp(14px, 4vw, 19px);
+    }
+
+    .tempo-label {
+        font-size: clamp(9px, 2.5vw, 11px);
+    }
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para você ❤️</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+
+        <!-- CONTADOR DE NAMORO -->
+
+        <section class="contador-amor">
+
+            <p class="frase-contador">
+                O tempo que já passamos juntos:
+            </p>
+
+            <div class="tempo-grade">
+
+                <div class="tempo-item">
+                    <span class="tempo-numero" id="tempoAnos">0</span>
+                    <span class="tempo-label">anos</span>
+                </div>
+
+                <div class="tempo-item">
+                    <span class="tempo-numero" id="tempoDias">0</span>
+                    <span class="tempo-label">dias</span>
+                </div>
+
+                <div class="tempo-item">
+                    <span class="tempo-numero" id="tempoHoras">00</span>
+                    <span class="tempo-label">horas</span>
+                </div>
+
+                <div class="tempo-item">
+                    <span class="tempo-numero" id="tempoMinutos">00</span>
+                    <span class="tempo-label">minutos</span>
+                </div>
+
+                <div class="tempo-item">
+                    <span class="tempo-numero" id="tempoSegundos">00</span>
+                    <span class="tempo-label">segundos</span>
+                </div>
+
+            </div>
+
+
+            <p class="data-inicio">
+                Desde 30 de março de 2024, às 09:24
+            </p>
+
+        </section>
+
+
+        <!-- TÍTULO -->
+
+        <h1>O que eu amo em você</h1>
+
+        <p class="subtitulo">
+            Toque em cada detalhe seu que amo
+        </p>
+
+
+        <!-- =================================
+             FOTOGRAFIA E PONTOS CLICÁVEIS
+        ================================== -->
+
+        <div class="foto-viewport" id="fotoViewport">
+
+            <div class="area-foto" id="areaFoto">
+
+                <!-- FOTOGRAFIA -->
+
+                <img src="img/foto.jpeg" alt="Uma foto da minha pessoa favorita">
+
+
+                <!-- OLHO ESQUERDO -->
+
+                <button type="button" class="ponto ponto-olho-esquerdo" data-mensagem="olhos"
+                    aria-label="Olho esquerdo">
+                </button>
+
+
+                <!-- OLHO DIREITO -->
+
+                <button type="button" class="ponto ponto-olho-direito" data-mensagem="olhos" aria-label="Olho direito">
+                </button>
+
+
+                <!-- NARIZ -->
+
+                <button type="button" class="ponto ponto-nariz" data-mensagem="nariz" aria-label="Nariz">
+                </button>
+
+
+                <!-- BOCA E SORRISO -->
+
+                <button type="button" class="ponto ponto-boca" data-mensagem="boca" aria-label="Boca e sorriso">
+                </button>
+
+
+                <!-- CABELO -->
+
+                <button type="button" class="ponto ponto-cabelo" data-mensagem="cabelo" aria-label="Cabelo">
+                </button>
+
+                <!-- PERSONALIDADE -->
+
+                <button type="button" class="ponto ponto-personalidade" data-mensagem="personalidade"
+                    aria-label="Personalidade">
+                </button>
+
+                <!-- CORAÇÃO -->
+
+                <button type="button" class="ponto ponto-coração" data-mensagem="coração" aria-label="Coração">
+                </button>
+
+                <!-- FORÇA -->
+
+                <button type="button" class="ponto ponto-força" data-mensagem="força" aria-label="Força">
+                </button>
+
+                <!-- BOCHECHA DIREITA -->
+
+                <button type="button" class="ponto ponto-bochecha-direita" data-mensagem="bochechas"
+                    aria-label="Bochecha-direita">
+                </button>
+
+                <!-- BOCHECHA ESQUERDA -->
+
+                <button type="button" class="ponto ponto-bochecha-esquerda" data-mensagem="bochechas"
+                    aria-label="Bochecha-esquerda">
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             CONTROLES DE ZOOM
+        ================================== -->
+
+        <div class="controles-zoom">
+
+            <!-- DIMINUIR ZOOM -->
+
+            <button type="button" id="zoomMenos" aria-label="Diminuir zoom">
+
+                −
+
+            </button>
+
+
+            <!-- RESTAURAR ZOOM -->
+
+            <button type="button" id="zoomReset" aria-label="Restaurar zoom">
+
+                ↺
+
+            </button>
+
+
+            <!-- AUMENTAR ZOOM -->
+
+            <button type="button" id="zoomMais" aria-label="Aumentar zoom">
+
+                +
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             BOTÃO DE AJUSTE DOS PONTOS
+        ================================== -->
+
+        <button type="button" id="alternar-ajuste" class="botao-ajuste">
+
+            Mostrar áreas clicáveis
+
+        </button>
+
+
+        <!-- =================================
+             CAIXA DE MENSAGENS FLUTUANTE
+        ================================== -->
+
+        <section class="caixa-mensagem" id="caixaMensagem" aria-live="polite" role="status">
+
+            <h2 id="tituloMensagem"></h2>
+
+            <p id="textoMensagem"></p>
+
+        </section>
+
+
+    </main>
+
+</body>
+
+</html>
